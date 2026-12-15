@@ -25,7 +25,7 @@
 <body>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="index.html">MJ Mobile Detailing</a>
-  <nav class="nav">
+  <nav class="nav" id="site-nav">
     <div class="dd"><button type="button">Services &#9662;</button>
       <div class="menu">
         <a href="full-detail.html">Full Detail</a>
@@ -41,8 +41,10 @@
     <a href="maintenance.html">Maintenance</a>
     <a href="index.html#areas">Areas</a>
     <a href="index.html#faq">FAQ</a>
-  </nav>
+  <a class="mobile-only" href="tel:+19415447873">Call (941) 544-7873</a>
+</nav>
   <a class="btn ghost hdr-call" href="tel:+19415447873">Call (941) 544-7873</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 </div></header>
 
 <div class="hero">
@@ -207,6 +209,9 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
   box.style.display = 'block';
   box.textContent = 'Thanks! Text or call (941) 544-7873 with the details below to confirm your price and time.\n\n' + text;
 });
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('site-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
 </script>
 </body>
 </html>

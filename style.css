@@ -77,3 +77,31 @@ footer a:hover{color:var(--accent)}
 
 .hdr-call{padding:8px 12px;margin-right:8px;font-size:12px;letter-spacing:.04em;background:#fff;color:#000;border:0}
 .hdr-call:hover{background:#e4e4e7;color:#000}
+
+/* mobile menu */
+.menu-btn{display:none;background:none;border:1px solid #52525b;color:#fff;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mobile-only{display:none}
+@media (max-width:860px){
+  .menu-btn{display:inline-block}
+  .top{position:sticky}
+  .bar{height:60px;gap:10px}
+  .brand{font-size:13px;letter-spacing:.04em;white-space:nowrap}
+  .hdr-call{padding:8px 10px;font-size:11px;margin-right:0;white-space:nowrap}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#000;border-bottom:1px solid var(--line);padding:6px 0;gap:0}
+  .nav.open{display:flex}
+  .nav>a,.dd>button{display:block;width:100%;text-align:left;padding:15px 22px;border-top:1px solid var(--line)}
+  .dd .menu{display:block;position:static;min-width:0;border:0;padding:0;background:#0b0b0c}
+  .dd .menu a{padding:13px 34px;font-size:13px}
+  .dd:hover .menu{display:block}
+  .mobile-only{display:block;padding:15px 22px;border-top:1px solid var(--line);color:var(--accent);font-weight:700;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+}
+@media (max-width:560px){
+  .hdr-call{display:none}
+  .wrap{padding:0 18px}
+  section{padding:48px 0}
+  h2{font-size:26px}
+  .hero img{height:520px}
+  .hero h1{font-size:34px}
+  .btn{padding:14px 18px}
+  .actions .btn{width:100%;text-align:center}
+}
