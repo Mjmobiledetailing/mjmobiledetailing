@@ -154,17 +154,20 @@
       <div><label for="year">Vehicle year</label><input name="year" id="year" inputmode="numeric"></div>
       <div class="full">
         <label>Services wanted</label>
-        <div class="checkgrid">
-          <label><input type="checkbox" name="svc" value="Full Detail"> Full Detail</label>
-          <label><input type="checkbox" name="svc" value="Interior Detail"> Interior Detail</label>
-          <label><input type="checkbox" name="svc" value="Exterior Detail"> Exterior Detail</label>
-          <label><input type="checkbox" name="svc" value="Ceramic Coating"> Ceramic Coating</label>
-          <label><input type="checkbox" name="svc" value="Paint Correction"> Paint Correction</label>
-          <label><input type="checkbox" name="svc" value="Wheel Polishing"> Wheel Polishing</label>
-          <label><input type="checkbox" name="svc" value="Headlight Restoration"> Headlight Restoration</label>
-          <label><input type="checkbox" name="svc" value="Fleet Detailing"> Fleet Detailing</label>
-          <label><input type="checkbox" name="svc" value="Maintenance Plan"> Maintenance Plan</label>
-        </div>
+        <details class="svc-drop" id="svcDrop">
+          <summary><span id="svcText">Select services</span></summary>
+          <div class="svc-panel">
+            <label class="opt"><input type="checkbox" name="svc" value="Full Detail"> Full Detail</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Interior Detail"> Interior Detail</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Exterior Detail"> Exterior Detail</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Ceramic Coating"> Ceramic Coating</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Paint Correction"> Paint Correction</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Wheel Polishing"> Wheel Polishing</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Headlight Restoration"> Headlight Restoration</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Fleet Detailing"> Fleet Detailing</label>
+            <label class="opt"><input type="checkbox" name="svc" value="Maintenance Plan"> Maintenance Plan</label>
+          </div>
+        </details>
       </div>
       <div class="full"><label for="notes">Anything else we should know?</label><textarea name="notes" id="notes" rows="3"></textarea></div>
       <div class="full"><button class="btn" type="submit">Send request</button></div>
@@ -195,6 +198,11 @@
 </script>
 <script>
 (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('site-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
+</script>
+<script>
+(function(){var d=document.getElementById('svcDrop'),t=document.getElementById('svcText');if(!d)return;
+function upd(){var c=[].slice.call(d.querySelectorAll('input[name="svc"]:checked')).map(function(i){return i.value});t.textContent=c.length?c.join(', '):'Select services';}
+d.addEventListener('change',upd);})();
 </script>
 </body>
 </html>
