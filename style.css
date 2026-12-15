@@ -118,3 +118,7 @@ footer a:hover{color:var(--accent)}
 .svc-panel label.opt{display:flex;gap:12px;align-items:center;padding:11px 10px;color:#e4e4e7;font-size:15px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-weight:400}
 .svc-panel label.opt:hover{background:#18181b}
 .svc-panel input{width:18px;height:18px;accent-color:#cbd5e1;margin:0}
+
+/* logo */
+.brand .logo{height:44px;width:auto;display:block}
+@media (max-width:860px){.brand .logo{height:34px}}
