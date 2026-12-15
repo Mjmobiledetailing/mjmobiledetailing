@@ -142,14 +142,16 @@
     <p class="eyebrow">Quote</p>
     <h2>Request a quote</h2>
     <p class="lead">Tell us about your vehicle and what you need. We'll confirm your price and a time that works.</p>
-    <form class="q" id="quoteForm">
-      <div><label for="name">Name</label><input id="name" required></div>
-      <div><label for="phone">Phone</label><input id="phone" type="tel" required></div>
-      <div><label for="email">Email</label><input id="email" type="email"></div>
-      <div><label for="zip">Service address or ZIP</label><input id="zip" required></div>
-      <div><label for="make">Vehicle make</label><input id="make"></div>
-      <div><label for="model">Vehicle model</label><input id="model"></div>
-      <div><label for="year">Vehicle year</label><input id="year" inputmode="numeric"></div>
+    <form class="q" id="quoteForm" action="https://formspree.io/f/xbgyyevg" method="POST">
+<input type="hidden" name="_subject" value="New quote request - MJ Mobile Detailing">
+<input type="hidden" name="_next" value="https://mjmobiledetailing.github.io/mjmobiledetailing/thanks.html">
+      <div><label for="name">Name</label><input name="name" id="name" required></div>
+      <div><label for="phone">Phone</label><input name="phone" id="phone" type="tel" required></div>
+      <div><label for="email">Email</label><input name="email" id="email" type="email"></div>
+      <div><label for="zip">Service address or ZIP</label><input name="zip" id="zip" required></div>
+      <div><label for="make">Vehicle make</label><input name="make" id="make"></div>
+      <div><label for="model">Vehicle model</label><input name="model" id="model"></div>
+      <div><label for="year">Vehicle year</label><input name="year" id="year" inputmode="numeric"></div>
       <div class="full">
         <label>Services wanted</label>
         <div class="checkgrid">
@@ -164,11 +166,10 @@
           <label><input type="checkbox" name="svc" value="Maintenance Plan"> Maintenance Plan</label>
         </div>
       </div>
-      <div class="full"><label for="notes">Anything else we should know?</label><textarea id="notes" rows="3"></textarea></div>
+      <div class="full"><label for="notes">Anything else we should know?</label><textarea name="notes" id="notes" rows="3"></textarea></div>
       <div class="full"><button class="btn" type="submit">Send request</button></div>
     </form>
-    <div id="result"></div>
-  </div>
+      </div>
 </section>
 
 <section id="faq">
@@ -191,24 +192,6 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoDetailing","url":"https://mjmobiledetailingtampa.com/","name":"MJ Mobile Detailing","telephone":"+1-941-544-7873","email":"mjmobiledetailing813@gmail.com","priceRange":"$$","areaServed":["Tampa, FL","St. Petersburg, FL","Clearwater, FL"]}
-</script>
-<script>
-document.getElementById('quoteForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var svcs = Array.prototype.slice.call(document.querySelectorAll('input[name="svc"]:checked')).map(function (c) { return c.value; });
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var text = 'Quote request\n' +
-    'Name: ' + v('name') + '\n' +
-    'Phone: ' + v('phone') + '\n' +
-    'Email: ' + v('email') + '\n' +
-    'Address/ZIP: ' + v('zip') + '\n' +
-    'Vehicle: ' + ([v('year'), v('make'), v('model')].filter(Boolean).join(' ') || 'Not provided (fleet or multiple vehicles)') + '\n' +
-    'Services: ' + (svcs.length ? svcs.join(', ') : 'Not sure') + '\n' +
-    'Notes: ' + (v('notes') || 'None');
-  var box = document.getElementById('result');
-  box.style.display = 'block';
-  box.textContent = 'Thanks! Text or call (941) 544-7873 with the details below to confirm your price and time.\n\n' + text;
-});
 </script>
 <script>
 (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('site-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
